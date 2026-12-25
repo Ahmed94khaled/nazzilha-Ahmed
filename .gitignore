@@ -1,0 +1,12 @@
+*.keystore
+*.jks
+ADMIN-KEY.txt
+.env
+.env.*
+**/build/
+.gradle/
+.wrangler/
+releases/
+server/public/download/
+*.apk
+*.aab

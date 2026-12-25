@@ -1,0 +1,13 @@
+name = "flow"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/version.json", "/api/*", "/download/*", "/admin"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "flow-stats"
+database_id = "16c7c621-cdb1-4819-b686-a6608418b731"

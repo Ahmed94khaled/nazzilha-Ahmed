@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.ahmed.flow'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.ahmed.flow'
+        minSdk 24
+        targetSdk 36
+        versionCode 18
+        versionName '1.17'
+    }
+    signingConfigs { personal {
+        storeFile file('../flow.keystore')
+        storePassword System.getenv('FLOW_STORE_PASSWORD')
+        keyAlias System.getenv('FLOW_KEY_ALIAS')
+        keyPassword System.getenv('FLOW_KEY_PASSWORD')
+    } }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.personal }
+        debug { signingConfig signingConfigs.personal }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    implementation 'androidx.media3:media3-ui:1.4.1'
+}
+tasks.register('copyWebApp', Copy) {
+    from '../../www'
+    into 'src/main/assets'
+}
+preBuild.dependsOn 'copyWebApp'

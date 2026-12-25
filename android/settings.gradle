@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        maven { url = uri("${settingsDir}/../../android-toolchain/local-maven") }
+        mavenLocal()
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // Local mirror populated via curl (Java has no direct network here)
+        maven { url = uri("${settingsDir}/../../android-toolchain/local-maven") }
+        mavenLocal()
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "FlowApp"
+include ':app'
